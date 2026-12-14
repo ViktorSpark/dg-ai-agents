@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Политика конфиденциальности — DG DAMIR GROUP</title>
+  <style>
+    :root {
+      --ink: #080808;
+      --paper: #f3f3ef;
+      --muted: #6d6d68;
+      --line: #d8d8d2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      width: min(820px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 56px 0 80px;
+    }
+    a { color: inherit; }
+    .back {
+      display: inline-block;
+      margin-bottom: 40px;
+      font-family: "SFMono-Regular", Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+    .lead { color: var(--muted); margin: 0 0 12px; }
+    .note-inline { margin: 0 0 32px; font-size: 14px; color: var(--ink); }
+    h2 {
+      margin: 32px 0 10px;
+      font-size: 18px;
+      letter-spacing: -.02em;
+    }
+    p, li { font-size: 15px; }
+    ul { padding-left: 20px; }
+    .note {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html#contact">← Вернуться к заявке</a>
+    <h1>Политика конфиденциальности</h1>
+    <p class="lead">Как DG DAMIR GROUP обрабатывает данные, которые вы отправляете через форму заявки.</p>
+    <p class="note-inline">Ответы в опроснике сохраняются. Вернитесь к форме, чтобы завершить отправку.</p>
+
+    <h2>1. Оператор</h2>
+    <p>ООО «Дамир групп», ИНН 5047327064, ОГРН 1265000052657, Московская область, г. Химки, ул. Германа Титова, д. 3, к. 1. Контакт по вопросам персональных данных: vicktorspark@yandex.ru.</p>
+
+    <h2>2. Какие данные собираем</h2>
+    <p>Через форму заявки: имя, название компании, телефон / MAX, email, размер компании и описание задачи. Если вы не хотите передавать какие-то данные, просто не указывайте их — но это может ограничить ответ.</p>
+
+    <h2>3. Зачем</h2>
+    <ul>
+      <li>связаться с вами по заявке;</li>
+      <li>предложить сценарий пилота и обсудить интеграцию;</li>
+      <li>подготовить ответ на ваш вопрос.</li>
+    </ul>
+
+    <h2>4. Правовое основание</h2>
+    <p>Ваше согласие, которое вы подтверждаете, отмечая соответствующий пункт в форме. Согласие можно отозвать письмом на vicktorspark@yandex.ru.</p>
+
+    <h2>5. Передача и хранение</h2>
+    <p>Мы не продаём и не передаём данные третьим лицам, кроме случаев, предусмотренных законом. Данные хранятся столько, сколько нужно для ответа и последующей коммуникации, после чего удаляются или обезличиваются.</p>
+
+    <h2>6. Ваши права</h2>
+    <p>Вы вправе запросить доступ к своим данным, их уточнение, блокирование или удаление, а также отозвать согласие. Для этого напишите на vicktorspark@yandex.ru.</p>
+
+    <h2>7. Файлы cookie и аналитика</h2>
+    <p>На этой локальной версии сайта мы не используем рекламные трекеры и сторонние системы аналитики. Если аналитика будет добавлена, политика будет обновлена.</p>
+
+    <p class="note">Это шаблон политики для локальной версии сайта. Перед публикацией рекомендуется юридическая проверка и указание фактических реквизитов оператора.</p>
+    <p><a class="back" href="index.html#contact">← Вернуться к заявке</a></p>
+  </div>
+  <script>
+    const from = new URLSearchParams(location.search).get('from');
+    const backHref = from === 'quiz' ? 'index.html?quiz=return#contact' : 'index.html#contact';
+    document.querySelectorAll('a.back').forEach((link) => { link.href = backHref; });
+  </script>
+</body>
+</html>

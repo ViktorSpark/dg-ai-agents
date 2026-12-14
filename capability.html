@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Возможности ИИ-агента — DG DAMIR GROUP</title>
+  <meta name="description" content="Подробно о возможностях ИИ-агента: заявки, КП, счета, финансы, планирование, отчёты, клиентская база, коммуникации, аналитика.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="detail.css">
+  <link rel="stylesheet" href="quiz.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html#top" aria-label="DG DAMIR GROUP — на главную">
+        <span class="brand-mark">DG</span>
+        <span class="brand-word">DAMIR GROUP<small>AI INTEGRATION</small></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Главная навигация">
+        <a href="index.html#capabilities">Возможности</a>
+        <a href="index.html#benefits">Эффект</a>
+        <a href="index.html#pilot">Пилот</a>
+        <a href="index.html#pricing">Стоимость</a>
+        <a href="index.html#roadmap">Маршрут</a>
+        <a class="nav-cta" href="index.html#contact">Заявка</a>
+      </nav>
+
+      <a class="max-link" href="https://max.ru/u/f9LHodD0cOJ07JsLwoyzuThAVYFu0OgIIogA17rui6Livl4GUwh-cq9GkJ0" target="_blank" rel="noopener" aria-label="Я пользуюсь мессенджером MAX. Присоединяйся!">
+        <span>MAX</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">
+        Меню
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="detail-hero">
+      <div class="container">
+        <a class="back-link" href="index.html#capabilities">← Все возможности</a>
+        <p class="eyebrow" id="capProgress">01 / 11</p>
+        <h1 id="capTitle">Заявки</h1>
+        <p class="detail-summary" id="capSummary"></p>
+        <div class="detail-actions">
+          <a class="btn btn-light" id="capPrefillTop" href="index.html?cap=requests#contact">Уточнить</a>
+          <a class="btn btn-ghost" href="index.html#capabilities">К списку</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section detail-section">
+      <div class="container detail-grid">
+        <div class="detail-copy reveal">
+          <p class="eyebrow">Как это работает</p>
+          <div id="capDescription"></div>
+
+          <div class="flow" id="capFlow">
+            <div class="flow-sources" id="flowSources"></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-agent">
+              <span>ИИ-агент</span>
+              <small>OpenCode Desktop</small>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-result">
+              <span id="flowOutput">Результат</span>
+              <small>на экране</small>
+            </div>
+          </div>
+        </div>
+
+        <aside class="detail-aside reveal">
+          <div class="aside-card">
+            <p class="eyebrow">Что получаете</p>
+            <ul id="capAside"></ul>
+          </div>
+          <div class="aside-note">
+            <p>Пилот — бесплатно. Покажем один сценарий на ваших данных.</p>
+            <a href="index.html#pilot">Как проходит пилот →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-dark demo-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Промпт → ответ</p>
+          <h2>Как это выглядит в OpenCode Desktop</h2>
+          <p class="section-lead">Оператор задаёт вопрос словами. Агент показывает таблицу, текст или график — и ждёт подтверждения.</p>
+        </div>
+
+        <div class="opencode-window reveal" id="demoWindow">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">OpenCode Desktop · session</span>
+            <button class="replay" id="replayBtn" type="button">↻ Повторить</button>
+          </div>
+          <div class="window-body">
+            <div class="prompt-line">
+              <span class="prompt-label">you</span>
+              <span id="typedPrompt"></span><span class="cursor" id="cursor"></span>
+            </div>
+            <div class="agent-response" id="agentResponse">
+              <div class="thinking" id="thinking"><span></span><span></span><span></span> агент работает</div>
+              <div class="response-content" id="responseContent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section detail-cta" id="contact">
+      <div class="container cta-row reveal">
+        <div>
+          <p class="eyebrow">Следующий шаг</p>
+          <h2>Попробовать на вашей задаче</h2>
+          <p>Оставьте заявку — подготовим сценарий пилота под вашу компанию.</p>
+        </div>
+        <a class="btn btn-dark" id="capPrefill" href="index.html?cap=requests#contact">Уточнить</a>
+      </div>
+      <div class="container detail-nav">
+        <a id="prevLink" href="#">← Назад</a>
+        <a id="nextLink" href="#">Далее →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">DG</span>
+        <div>
+          <strong>DAMIR GROUP</strong>
+          <span>AI INTEGRATION</span>
+        </div>
+      </div>
+      <p class="footer-motto">Не вытеснение, а ускорение</p>
+      <div class="footer-links">
+        <a href="mailto:vicktorspark@yandex.ru">vicktorspark@yandex.ru</a>
+        <a href="tel:+79871456927">8-987-145-6927</a>
+        <a href="index.html#top">На главную</a>
+      </div>
+      <p class="copyright">© 2026 DG DAMIR GROUP</p>
+    </div>
+  </footer>
+
+  <script src="capabilities.js"></script>
+  <script src="script.js"></script>
+  <script src="quiz.js"></script>
+  <script src="capability.js"></script>
+</body>
+</html>
