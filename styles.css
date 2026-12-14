@@ -1327,3 +1327,49 @@ h3 {
     transform: none;
   }
 }
+
+/* Article promo in pricing */
+.article-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 34px;
+  padding: 26px 28px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.article-promo-text { max-width: 660px; }
+
+.article-promo-label {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+
+.article-promo h3 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.4vw, 27px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.article-promo p:last-child {
+  margin: 0;
+  color: var(--muted-dark);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.article-promo-btn { flex: 0 0 auto; }
+
+@media (max-width: 640px) {
+  .article-promo { padding: 22px 20px; }
+  .article-promo-btn { width: 100%; justify-content: center; }
+}

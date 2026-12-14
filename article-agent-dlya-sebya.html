@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИИ-агент «для себя»: чем отличается от чата и как навести порядок в цифровой жизни — DG DAMIR GROUP</title>
+  <meta name="description" content="Чем ИИ-агент отличается от чата, что он уже умеет: порядок на компьютере и в облаке, планы и заметки, личные финансы. Как безопасно интегрировать агента в жизнь.">
+  <meta property="og:title" content="ИИ-агент «для себя»: чем он отличается от чата">
+  <meta property="og:description" content="Не ещё один чат, а личный исполнитель. Что он умеет, где границы и как начать без риска.">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --ink: #080808;
+      --paper: #f3f3ef;
+      --white: #ffffff;
+      --muted: #6d6d68;
+      --line: #d8d8d2;
+      --line-dark: #2a2a2a;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --display: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(860px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 8, 8, 0.96);
+      color: #fff;
+      border-bottom: 1px solid var(--line-dark);
+      backdrop-filter: blur(10px);
+    }
+
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: #fff;
+      color: #080808;
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-text {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+    }
+
+    .brand-text small {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: #8a8a84;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      color: #b9b9b3;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .top-nav a:hover { color: #fff; }
+
+    .top-nav .top-cta {
+      padding: 8px 16px;
+      border: 1px solid #4a4a46;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .top-nav .top-cta:hover {
+      background: #fff;
+      color: #080808;
+      border-color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--ink);
+      color: #fff;
+      padding: 76px 0 68px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .eyebrow {
+      margin: 0 0 22px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8a8a84;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 780px;
+      font-family: var(--display);
+      font-size: clamp(30px, 5.2vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .hero .lead {
+      max-width: 620px;
+      margin: 26px 0 0;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.45;
+      color: #c9c9c3;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid #262626;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8a8a84;
+    }
+
+    /* Article */
+    .article {
+      padding: 56px 0 80px;
+    }
+
+    .toc {
+      display: grid;
+      gap: 1px;
+      margin: 0 0 48px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .toc a {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 15px 20px;
+      background: var(--paper);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .toc a:hover { background: #fff; }
+
+    .toc span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .article p {
+      margin: 0 0 20px;
+    }
+
+    .intro {
+      font-size: 20px;
+      line-height: 1.55;
+      color: #1c1c1c;
+      margin-bottom: 28px !important;
+    }
+
+    .article section {
+      padding-top: 26px;
+      margin-top: 46px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    .part-label {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin: 0 0 26px;
+      font-family: var(--display);
+      font-size: clamp(25px, 3.4vw, 38px);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      margin: 34px 0 12px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .article ul,
+    .article ol {
+      margin: 0 0 22px;
+      padding-left: 22px;
+    }
+
+    .article li { margin-bottom: 8px; }
+
+    strong { font-weight: 700; }
+
+    /* Comparison */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 28px 0 30px;
+    }
+
+    .compare-card {
+      padding: 22px 22px 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .compare-card.is-agent {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .compare-card h4 {
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .compare-card.is-agent h4 { color: #8a8a84; }
+
+    .compare-card p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+
+    /* Scenario cards */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 28px 0 22px;
+    }
+
+    .scenario {
+      padding: 22px 22px 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .scenario-num {
+      display: block;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .scenario h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .scenario p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #3a3a36;
+    }
+
+    .scenario p + p { margin-top: 10px; }
+
+    .more-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 28px;
+      margin: 20px 0 26px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .more-list li {
+      margin: 0;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    /* Safety */
+    .principles {
+      counter-reset: principle;
+      display: grid;
+      gap: 2px;
+      margin: 26px 0 26px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .principles li {
+      counter-increment: principle;
+      position: relative;
+      margin: 0;
+      padding: 16px 18px 16px 56px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+
+    .principles li::before {
+      content: "0" counter(principle);
+      position: absolute;
+      left: 18px;
+      top: 17px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .note-box {
+      margin: 24px 0;
+      padding: 18px 20px;
+      border-left: 3px solid var(--ink);
+      background: #fff;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .note-box.dark {
+      background: var(--ink);
+      border-left-color: #fff;
+      color: #e6e6e0;
+    }
+
+    .note-box.dark strong { color: #fff; }
+
+    .route {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 22px 0 26px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .route span {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .route i {
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    /* Pricing table */
+    .plans {
+      width: 100%;
+      margin: 26px 0 12px;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    .plans th,
+    .plans td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .plans th {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom-color: var(--ink);
+    }
+
+    .plans td:first-child { font-weight: 700; }
+    .plans td:last-child { white-space: nowrap; font-weight: 700; }
+    .plans small { display: block; margin-top: 3px; font-weight: 400; color: var(--muted); }
+
+    /* CTA */
+    .cta {
+      margin-top: 54px;
+      padding: 40px 34px;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .cta .part-label { color: #8a8a84; }
+
+    .cta h2 {
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .cta p {
+      max-width: 620px;
+      color: #c9c9c3;
+      font-size: 16px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 26px 0 22px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border: 1px solid #4a4a46;
+      border-radius: 999px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: #fff;
+      color: var(--ink);
+      border-color: #fff;
+    }
+
+    .cta-btn.is-primary {
+      background: #fff;
+      color: var(--ink);
+      border-color: #fff;
+    }
+
+    .cta-btn.is-primary:hover { background: #d9d9d3; }
+
+    .cta-contacts {
+      display: grid;
+      gap: 6px;
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      color: #c9c9c3;
+    }
+
+    .cta-contacts a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid #4a4a46;
+      padding-bottom: 1px;
+    }
+
+    .cta-contacts a:hover { border-bottom-color: #fff; }
+
+    .m-scope {
+      display: none;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .legal {
+      margin: 0;
+      padding-top: 20px;
+      border-top: 1px solid #262626;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #8a8a84;
+    }
+
+    .closing {
+      margin: 44px 0 0;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      font-family: var(--display);
+      font-size: clamp(20px, 2.6vw, 28px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 34px 0 46px;
+      background: var(--ink);
+      color: #8a8a84;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 28px;
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .footer-inner a {
+      color: #c9c9c3;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover { color: #fff; }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+    }
+
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .hero { padding: 52px 0 48px; }
+      .article { padding: 40px 0 60px; }
+      .compare,
+      .scenario-grid,
+      .more-list { grid-template-columns: 1fr; }
+      .top-nav .top-nav-plain { display: none; }
+      .cta { padding: 30px 22px; }
+      .plans th:nth-child(2),
+      .plans td:nth-child(2) { display: none; }
+      .m-scope { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html" aria-label="DG DAMIR GROUP — на главную">
+        <span class="mark">DG</span>
+        <span class="brand-text">DAMIR GROUP<small>AI INTEGRATION</small></span>
+      </a>
+      <nav class="top-nav" aria-label="Навигация">
+        <a class="top-nav-plain" href="index.html#pricing">Стоимость</a>
+        <a class="top-nav-plain" href="index.html">О компании</a>
+        <a class="top-cta" href="#start">Написать</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Агент для себя · статья</p>
+      <h1>ИИ-агент «для себя»: чем он отличается от чата и как навести порядок в цифровой жизни</h1>
+      <p class="lead">Не ещё один чат, а личный исполнитель. Что он умеет, где границы и как начать без риска.</p>
+      <div class="meta">
+        <span>Виктор Казадаев</span>
+        <span>DG DAMIR GROUP</span>
+        <span>Чтение ≈ 7 минут</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article">
+    <div class="wrap">
+      <nav class="toc" aria-label="Содержание">
+        <a href="#part-1"><span>01</span> Чем ИИ-агент отличается от чата с ИИ</a>
+        <a href="#part-2"><span>02</span> Что уже можно делать сегодня</a>
+        <a href="#part-3"><span>03</span> Как безопасно интегрировать агента в жизнь</a>
+        <a href="#part-4"><span>04</span> С чего начать</a>
+      </nav>
+
+      <p class="intro">Вы уже пробовали ChatGPT или другой ИИ. Он может подсказать, объяснить, написать текст. Но он не знает, что лежит у вас в папке «Загрузки», какие заметки вы делали вчера и сколько у вас забытых подписок.</p>
+      <p>Агент — знает. Точнее, может узнать — в тех пределах, которые вы ему разрешили.</p>
+
+      <section id="part-1">
+        <p class="part-label">Часть 1</p>
+        <h2>Чем ИИ-агент отличается от чата с ИИ</h2>
+
+        <p>Чат с ИИ — это собеседник. Вы пишете запрос, он отвечает. Вы сами копируете ему информацию и сами переносите ответ в жизнь.</p>
+
+        <div class="compare">
+          <div class="compare-card">
+            <h4>Чат с ИИ</h4>
+            <p>Собеседник: отвечает на вопросы и подсказывает. Информацию вы копируете сами, а ответ переносите в жизнь вручную.</p>
+          </div>
+          <div class="compare-card is-agent">
+            <h4>ИИ-агент</h4>
+            <p>Исполнитель: пользуется файлами, почтой, календарём, таблицами и облаком. Находит, сортирует, готовит, напоминает.</p>
+          </div>
+        </div>
+
+        <p>ИИ-агент — это программа, которая умеет пользоваться инструментами: файлами, почтой, календарём, таблицами, облачными дисками. У него есть доступы, правила и память по вашим задачам. Он не только советует, но и выполняет шаги: находит, сортирует, готовит, напоминает.</p>
+
+        <p>Разница как между консультантом и помощником с ключами от конкретных дверей. Консультант расскажет, как убрать. Помощник уберёт — но только в тех комнатах, куда вы его пустили.</p>
+
+        <div class="note-box">
+          <strong>И важное:</strong> агент не «всё знает» и не «всё может». Он работает в рамках доступов и правил. Опасные или необратимые действия — удаление, отправка писем, платежи — должны проходить через ваше подтверждение.
+        </div>
+      </section>
+
+      <section id="part-2">
+        <p class="part-label">Часть 2</p>
+        <h2>Что уже можно делать сегодня</h2>
+
+        <p>Вот что уже можно делать сегодня — без фантастики и «через пять лет».</p>
+
+        <div class="scenario-grid">
+          <article class="scenario">
+            <span class="scenario-num">01</span>
+            <h3>Навести порядок на компьютере</h3>
+            <p>Агент проходит по загрузкам, рабочему столу и документам: находит дубликаты, старые установщики, забытые архивы, файлы «без названия». Предлагает, что удалить, что архивировать, что разложить по папкам. Вы подтверждаете — он делает.</p>
+            <p>Перед чисткой делаем бэкап; удаление — только после согласования. Освобождает место не «магией», а аккуратной ревизией: часто значительная часть диска — это то, что давно не нужно.</p>
+          </article>
+
+          <article class="scenario">
+            <span class="scenario-num">02</span>
+            <h3>Разобрать планы и заметки</h3>
+            <p>Заметки в телефоне, стикеры, блокноты, файлы «идеи». Агент собирает всё в одно место, убирает дубли, выделяет важное и превращает в план: что делать на этой неделе, что подождать, что уже потеряло смысл.</p>
+            <p>Напоминает о сроках. То, что вы «оставили на потом» навсегда, можно удалить — с вашего подтверждения.</p>
+          </article>
+
+          <article class="scenario">
+            <span class="scenario-num">03</span>
+            <h3>Почистить облачные диски</h3>
+            <p>Google Drive, Яндекс.Диск, Dropbox и другие. Агент находит дубликаты, старые версии, незавершённые проекты, файлы с невнятными названиями. Предлагает структуру папок, переносит, переименовывает, помогает завершить начатое.</p>
+            <p>Доступ — только к нужным папкам, не ко всему аккаунту.</p>
+          </article>
+
+          <article class="scenario">
+            <span class="scenario-num">04</span>
+            <h3>Свести личные финансы</h3>
+            <p>Доходы, расходы, категории, подписки. Агент собирает данные из выписок и экспортов, раскладывает по категориям, показывает, куда уходят деньги, находит забытые подписки и готовит сводку.</p>
+            <p>Это не заменяет бухгалтера или финансового консультанта и не требует пароля от банка: работаем с выгрузками и ограниченным доступом.</p>
+          </article>
+        </div>
+
+        <h3>Ещё несколько полезных сценариев</h3>
+        <ul class="more-list">
+          <li><strong>Почта:</strong> разобрать входящие, отписаться от спама, подготовить ответы.</li>
+          <li><strong>Документы:</strong> договоры, гарантии, страховки, сроки действия — напоминания и порядок.</li>
+          <li><strong>Личная CRM:</strong> контакты, дни рождения, обещанные follow-up, важные детали.</li>
+          <li><strong>Путешествия:</strong> маршрут, билеты, отель, чек-лист, напоминания.</li>
+          <li><strong>Обучение:</strong> собрать статьи, книги и курсы, сделать выжимку, составить план.</li>
+          <li><strong>Фото и видео:</strong> дубликаты, альбомы по событиям, освобождение места.</li>
+          <li><strong>Дом и быт:</strong> платежи, коммунальные, покупки, ремонт, напоминания.</li>
+          <li><strong>Здоровье и записи:</strong> расписание, напоминания, документы и результаты анализов в одном месте.</li>
+        </ul>
+
+        <p>Это не «агент всё сделает за вас». Это агент, который снимает рутину и держит контекст, а решения остаются за вами.</p>
+      </section>
+
+      <section id="part-3">
+        <p class="part-label">Часть 3</p>
+        <h2>Как безопасно интегрировать агента в жизнь</h2>
+
+        <p>Безопасность — не «галочка», а способ работы. Вот принципы, с которыми я запускаю агента.</p>
+
+        <ol class="principles">
+          <li><strong>Одна задача — один доступ.</strong> Начинаем с одной папки или одного сервиса. Не даём агенту весь диск и все аккаунты в первый день.</li>
+          <li><strong>Сначала только чтение.</strong> Агент смотрит, анализирует и предлагает. Изменения — после подтверждения.</li>
+          <li><strong>Бэкап перед чисткой.</strong> Копия, корзина или архив. Удаление — отдельным шагом, с подтверждением.</li>
+          <li><strong>Отдельные пароли и доступы.</strong> Для почты — пароль приложения, для облака — ограниченный доступ, для банка — только выгрузки. Пароли от банка и госуслуг агенту не нужны.</li>
+          <li><strong>Правило наименьших прав.</strong> Только те папки и сервисы, которые нужны для задачи. Доступ можно отозвать в любой момент.</li>
+          <li><strong>Проверка и журнал.</strong> Агент показывает, что сделал; вы проверяете результат. Критические действия — с подтверждением.</li>
+          <li><strong>Данные остаются у вас.</strong> Агент работает в вашем контуре или облаке; мы не создаём копии ваших файлов на своих серверах. Для чувствительных данных можно настроить локальный контур, для остального — облако по согласованию.</li>
+        </ol>
+
+        <div class="note-box dark">
+          <strong>Чего не стоит делать:</strong> давать полный доступ ко всему, разрешать удаление без подтверждения, использовать один пароль, запускать чистку на единственной копии данных.
+        </div>
+
+        <p>Мой подход — от простого к сложному, чтобы вы видели результат до того, как «пускать агента глубоко»:</p>
+        <div class="route" aria-label="Маршрут запуска">
+          <span>Диагностика</span><i>→</i>
+          <span>Один сценарий</span><i>→</i>
+          <span>Доступы</span><i>→</i>
+          <span>Пилот</span><i>→</i>
+          <span>Обучение</span><i>→</i>
+          <span>Сопровождение</span>
+        </div>
+      </section>
+
+      <section id="part-4">
+        <p class="part-label">Часть 4</p>
+        <h2>С чего начать</h2>
+
+        <p>Если хотите навести порядок в цифровой жизни — начнём с короткой диагностики. 20–30 минут: смотрим, где у вас завалы, выбираем одну задачу, которую агент закроет быстро, и решаем, нужен ли пилот.</p>
+
+        <h3>Стоимость</h3>
+        <table class="plans">
+          <thead>
+            <tr>
+              <th>Пакет</th>
+              <th>Что входит</th>
+              <th>Настройка</th>
+              <th>Сопровождение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Мини<span class="m-scope">1 агент · 1 сценарий · личные задачи</span></td>
+              <td>1 агент · 1 сценарий · личные задачи</td>
+              <td>1 000 ₽<small>разово</small></td>
+              <td>1 000 ₽/мес</td>
+            </tr>
+            <tr>
+              <td>Оптимум<span class="m-scope">1 агент · 3 сценария · личная база знаний</span></td>
+              <td>1 агент · 3 сценария · личная база знаний</td>
+              <td>5 000 ₽<small>разово</small></td>
+              <td>3 000 ₽/мес</td>
+            </tr>
+            <tr>
+              <td>Макси<span class="m-scope">1 агент · 5 сценариев · расширенная настройка</span></td>
+              <td>1 агент · 5 сценариев · расширенная настройка</td>
+              <td>10 000 ₽<small>разово</small></td>
+              <td>5 000 ₽/мес</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Настройка — от 1 000 ₽, зависит от объёма; есть три пакета до 10 000 ₽. Сопровождение — от 1 000 ₽/мес. Точная смета — после диагностики.</p>
+
+        <p>Напишите <strong>«АГЕНТ»</strong> — и я предложу первый сценарий под вашу ситуацию.</p>
+
+        <div class="cta" id="start">
+          <p class="part-label">Связаться</p>
+          <h2>Начнём с короткой диагностики</h2>
+          <p>20–30 минут, чтобы понять, где у вас завалы и какую задачу агент закроет быстрее всего.</p>
+
+          <div class="cta-buttons">
+            <a class="cta-btn is-primary" href="https://vk.me/vicktorspark" target="_blank" rel="noopener">Написать в ВК</a>
+            <a class="cta-btn" href="https://max.ru/u/f9LHodD0cOJ07JsLwoyzuThAVYFu0OgIIogA17rui6Livl4GUwh-cq9GkJ0" target="_blank" rel="noopener">Написать в MAX</a>
+            <a class="cta-btn" href="mailto:vicktorspark@yandex.ru?subject=%D0%90%D0%93%D0%95%D0%9D%D0%A2">Написать на почту</a>
+          </div>
+
+          <div class="cta-contacts">
+            <span>ВК: <a href="https://vk.me/vicktorspark" target="_blank" rel="noopener">vk.me/vicktorspark</a></span>
+            <span>Почта: <a href="mailto:vicktorspark@yandex.ru">vicktorspark@yandex.ru</a></span>
+            <span>Телефон / MAX: <a href="tel:+79871456927">8-987-145-6927</a></span>
+          </div>
+
+          <p class="legal">Организационно: я работаю как самозанятый, ИНН 026618439595. Официально, с чеком.</p>
+        </div>
+
+        <p class="closing">Не вытеснение, а ускорение. Агент не заменяет вас — он освобождает время на то, что действительно важно.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 DG DAMIR GROUP · AI INTEGRATION</span>
+      <div class="footer-links">
+        <a href="index.html">На главную</a>
+        <a href="index.html#pricing">Стоимость</a>
+        <a href="index.html#contact">Заявка</a>
+        <a href="privacy.html">Политика</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
