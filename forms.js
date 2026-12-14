@@ -1,12 +1,19 @@
 /* ------------------------------------------------------------------
    Отправка форм сайта на vicktorspark@yandex.ru.
 
-   Сайт статический (GitHub Pages), поэтому отправка идёт через
-   FormSubmit: он принимает POST и пересылает письмо. Если сервис
-   недоступен — открываем почтовый клиент с готовым письмом.
+   Сайт статический (GitHub Pages), бэкенда нет, поэтому заявки уходят
+   через Web3Forms — это форма-сервис с бесплатным тарифом.
+
+   Как подключить (один раз):
+   1. Открыть https://web3forms.com
+   2. Ввести email vicktorspark@yandex.ru и получить Access Key письмом
+   3. Вставить ключ в ACCESS_KEY ниже и закоммитить
+
+   Пока ключ не указан, форма открывает почтовый клиент с готовым письмом.
 ------------------------------------------------------------------ */
 (function () {
-  const ENDPOINT = "https://formsubmit.co/ajax/vicktorspark@yandex.ru";
+  const ACCESS_KEY = "";
+  const ENDPOINT = "https://api.web3forms.com/submit";
   const MAIL = "vicktorspark@yandex.ru";
 
   function mailto(subject, text) {
@@ -16,24 +23,21 @@
   }
 
   async function send(fields, subject) {
-    const body = new URLSearchParams();
-
-    Object.entries(fields).forEach(([key, value]) => {
-      if (value === null || value === undefined) return;
-      body.append(key, String(value));
-    });
-
-    body.append("_subject", subject);
-    body.append("_template", "table");
-    body.append("_captcha", "false");
+    if (!ACCESS_KEY) throw new Error("ACCESS_KEY не задан");
 
     const response = await fetch(ENDPOINT, {
       method: "POST",
       headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
+        "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: body.toString(),
+      body: JSON.stringify({
+        access_key: ACCESS_KEY,
+        subject,
+        from_name: "Сайт DG DAMIR GROUP",
+        botcheck: false,
+        ...fields,
+      }),
     });
 
     let data = {};
@@ -43,12 +47,12 @@
       /* сервис ответил не JSON */
     }
 
-    if (!response.ok || String(data.success) === "false") {
+    if (!response.ok || data.success !== true) {
       throw new Error(data.message || "Форма недоступна");
     }
 
     return data;
   }
 
-  window.DGForm = { send, mailto, email: MAIL };
+  window.DGForm = { send, mailto, email: MAIL, ready: Boolean(ACCESS_KEY) };
 })();
