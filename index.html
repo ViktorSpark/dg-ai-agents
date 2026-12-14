@@ -361,7 +361,7 @@
           <p class="contact-note">Отвечаем в рабочее время. Пилот — бесплатно, без обязательств.</p>
         </div>
 
-        <form class="contact-form reveal" id="leadForm" action="mailto:vicktorspark@yandex.ru" method="post" enctype="text/plain">
+        <form class="contact-form reveal" id="leadForm" novalidate>
           <div class="field">
             <label for="name">Имя</label>
             <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
@@ -397,8 +397,9 @@
             <input id="consent" type="checkbox" required>
             <span>Согласен на обработку персональных данных и с <a href="privacy.html?from=form" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
           </label>
-          <button class="btn btn-light form-submit" type="submit">Отправить заявку</button>
-          <p class="form-note">Откроется почтовый клиент с готовым письмом на vicktorspark@yandex.ru.</p>
+          <button class="btn btn-light form-submit" id="leadSubmit" type="submit">Отправить заявку</button>
+          <p class="form-note">Отправим заявку сразу с сайта. Ответим на почту или в MAX.</p>
+          <p class="form-status" id="leadStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -424,6 +425,7 @@
   </footer>
 
   <script src="capabilities.js"></script>
+  <script src="forms.js"></script>
   <script src="script.js"></script>
   <script src="quiz.js"></script>
 </body>

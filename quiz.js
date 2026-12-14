@@ -396,7 +396,7 @@
         </label>
         <div class="quiz-actions">
           <button class="quiz-btn quiz-btn-ghost" type="button" id="quizContactBack">← Назад</button>
-          <button class="quiz-btn quiz-btn-primary" type="submit">Отправить на почту</button>
+          <button class="quiz-btn quiz-btn-primary" type="submit">Отправить анкету</button>
           <button class="quiz-btn quiz-btn-ghost" type="button" id="quizCopy">Скопировать ответы</button>
         </div>
         <p class="quiz-status" id="quizStatus"></p>
@@ -479,26 +479,73 @@
       }
     });
 
-    form.addEventListener("submit", (event) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
 
       syncContact();
-      const text = buildSummary();
+      const contact = contactValues();
+      const text = buildSummary(contact);
       summaryEl.textContent = text;
       summaryEl.classList.add("is-visible");
-      statusEl.textContent = "Открываем почтовый клиент. Если он не открылся — скопируйте ответы.";
 
-      const subject = `Анкета с сайта DG DAMIR GROUP — ${contactValues().company || "компания"}`;
-      window.location.href =
-        `mailto:${EMAIL}` +
-        `?subject=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(text)}`;
+      const subject = `Анкета с сайта DG DAMIR GROUP — ${contact.company || "компания"}`;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправляем…";
+      statusEl.textContent = "Отправляем анкету…";
+      statusEl.dataset.state = "progress";
 
       try {
-        localStorage.removeItem(STORAGE_KEY);
+        if (!window.DGForm) throw new Error("Форма не подключена");
+
+        await window.DGForm.send(
+          {
+            name: contact.name,
+            company: contact.company,
+            phone: contact.phone,
+            email: contact.email,
+            answers: text,
+            _replyto: contact.email,
+          },
+          subject
+        );
+
+        statusEl.textContent =
+          "Анкета отправлена. Спасибо! Свяжемся с вами — обычно в течение рабочего дня.";
+        statusEl.dataset.state = "success";
+        submitBtn.textContent = "Отправлено";
+        form.querySelectorAll("input, textarea, select").forEach((el) => {
+          el.disabled = true;
+        });
+        form.querySelectorAll(".quiz-btn").forEach((el) => {
+          if (el !== submitBtn) el.disabled = true;
+        });
+
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          /* ignore */
+        }
       } catch (error) {
-        /* ignore */
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Отправить анкету";
+        statusEl.textContent =
+          "Не удалось отправить с сайта. Открываем почтовый клиент — или скопируйте ответы.";
+        statusEl.dataset.state = "error";
+
+        window.setTimeout(() => {
+          if (window.DGForm) {
+            window.DGForm.mailto(subject, text);
+          } else {
+            window.location.href =
+              `mailto:${EMAIL}` +
+              `?subject=${encodeURIComponent(subject)}` +
+              `&body=${encodeURIComponent(text)}`;
+          }
+        }, 600);
       }
     });
   }

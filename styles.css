@@ -1038,6 +1038,33 @@ h3 {
   font-size: 0.7rem;
 }
 
+.form-status {
+  min-height: 18px;
+  margin: 0;
+  color: #4a4a46;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.form-status[data-state="progress"] {
+  color: #6f6f69;
+}
+
+.form-status[data-state="success"] {
+  color: #0d0d0d;
+  font-weight: 600;
+}
+
+.form-status[data-state="error"] {
+  color: #7a1f1f;
+}
+
+.contact-form button[disabled],
+.quiz-btn[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
 /* Footer */
 .site-footer {
   padding: 40px 0 54px;

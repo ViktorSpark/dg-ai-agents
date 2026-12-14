@@ -188,7 +188,16 @@
   const form = document.getElementById("leadForm");
 
   if (form) {
-    form.addEventListener("submit", (event) => {
+    const submitBtn = document.getElementById("leadSubmit");
+    const statusEl = document.getElementById("leadStatus");
+
+    const setStatus = (message, state) => {
+      if (!statusEl) return;
+      statusEl.textContent = message || "";
+      statusEl.dataset.state = state || "";
+    };
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       if (!form.reportValidity()) return;
@@ -215,10 +224,42 @@
         task || "—",
       ].join("\n");
 
-      window.location.href =
-        "mailto:vicktorspark@yandex.ru" +
-        `?subject=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(body)}`;
+      const fields = {
+        name,
+        company,
+        phone,
+        email: email || "—",
+        size,
+        task: task || "—",
+        _replyto: email || undefined,
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправляем…";
+      setStatus("Отправляем заявку…", "progress");
+
+      try {
+        if (!window.DGForm) throw new Error("Форма не подключена");
+        await window.DGForm.send(fields, subject);
+        form.reset();
+        form.querySelectorAll("[data-prefill]").forEach((el) => {
+          el.value = "";
+        });
+        submitBtn.textContent = "Отправлено";
+        setStatus("Заявка отправлена. Ответим в рабочее время — обычно в течение дня.", "success");
+        submitBtn.disabled = false;
+        setTimeout(() => {
+          submitBtn.textContent = "Отправить заявку";
+        }, 4000);
+      } catch (error) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Отправить заявку";
+        setStatus(
+          "Не удалось отправить с сайта. Открываем почтовый клиент — или напишите на vicktorspark@yandex.ru.",
+          "error"
+        );
+        window.setTimeout(() => window.DGForm && window.DGForm.mailto(subject, body), 600);
+      }
     });
   }
 
