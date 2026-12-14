@@ -12,7 +12,7 @@
    Пока ключ не указан, форма открывает почтовый клиент с готовым письмом.
 ------------------------------------------------------------------ */
 (function () {
-  const ACCESS_KEY = "";
+  const ACCESS_KEY = "f099d814-6d8a-4169-9b3a-61282657cbc9";
   const ENDPOINT = "https://api.web3forms.com/submit";
   const MAIL = "vicktorspark@yandex.ru";
 
