@@ -1,6 +1,20 @@
 # DG DAMIR GROUP — AI Agents Landing
 
-Локальная одностраничная версия сайта направления «Интеграция ИИ-агента».
+Сайт направления «Интеграция ИИ-агента».
+
+- Репозиторий: https://github.com/ViktorSpark/dg-ai-agents
+- Опубликованная версия: https://viktorspark.github.io/dg-ai-agents/
+
+## Публикация
+
+Сайт размещён на GitHub Pages из ветки `main` (корень репозитория).
+Любой коммит в `main` автоматически обновляет сайт через 1–2 минуты:
+
+```bash
+git add -A
+git commit -m "правки"
+git push
+```
 
 ## Запуск
 
