@@ -133,8 +133,30 @@
     .hero {
       background: var(--ink);
       color: #fff;
-      padding: 76px 0 68px;
+      padding: 64px 0 64px;
       border-bottom: 1px solid var(--line-dark);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: 48px;
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero-art {
+      margin: 0;
+    }
+
+    .hero-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid #2a2a2a;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
     .eyebrow {
@@ -310,9 +332,23 @@
     }
 
     .scenario {
-      padding: 22px 22px 20px;
+      padding: 0;
+      overflow: hidden;
       border: 1px solid var(--line);
       background: #fff;
+    }
+
+    .scenario-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .scenario-body {
+      padding: 20px 22px 22px;
     }
 
     .scenario-num {
@@ -589,6 +625,15 @@
       gap: 8px 22px;
     }
 
+    @media (max-width: 920px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+
+      .hero-art { max-width: 560px; }
+    }
+
     @media (max-width: 720px) {
       body { font-size: 16px; }
       .hero { padding: 52px 0 48px; }
@@ -620,15 +665,20 @@
   </header>
 
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Агент для себя · статья</p>
-      <h1>ИИ-агент «для себя»: чем он отличается от чата и как навести порядок в цифровой жизни</h1>
-      <p class="lead">Не ещё один чат, а личный исполнитель. Что он умеет, где границы и как начать без риска.</p>
-      <div class="meta">
-        <span>Виктор Казадаев</span>
-        <span>DG DAMIR GROUP</span>
-        <span>Чтение ≈ 7 минут</span>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Агент для себя · статья</p>
+        <h1>ИИ-агент «для себя»: чем он отличается от чата и как навести порядок в цифровой жизни</h1>
+        <p class="lead">Не ещё один чат, а личный исполнитель. Что он умеет, где границы и как начать без риска.</p>
+        <div class="meta">
+          <span>Виктор Казадаев</span>
+          <span>DG DAMIR GROUP</span>
+          <span>Чтение ≈ 7 минут</span>
+        </div>
       </div>
+      <figure class="hero-art">
+        <img src="assets/article/cover-vs.jpg" width="1600" height="1195" alt="Чат с ИИ советует — ИИ-агент делает: девушка за ноутбуком и робот-помощник, который сам раскладывает папки и ставит галочки" fetchpriority="high">
+      </figure>
     </div>
   </section>
 
@@ -678,31 +728,43 @@
 
         <div class="scenario-grid">
           <article class="scenario">
-            <span class="scenario-num">01</span>
-            <h3>Навести порядок на компьютере</h3>
+            <img class="scenario-img" src="assets/article/card-computer.jpg" width="900" height="1117" loading="lazy" alt="Девушка за ноутбуком дома, а робот-помощник раскладывает файлы по аккуратным папкам, лишние — в корзину">
+            <div class="scenario-body">
+              <span class="scenario-num">01</span>
+              <h3>Навести порядок на компьютере</h3>
             <p>Агент проходит по загрузкам, рабочему столу и документам: находит дубликаты, старые установщики, забытые архивы, файлы «без названия». Предлагает, что удалить, что архивировать, что разложить по папкам. Вы подтверждаете — он делает.</p>
             <p>Перед чисткой делаем бэкап; удаление — только после согласования. Освобождает место не «магией», а аккуратной ревизией: часто значительная часть диска — это то, что давно не нужно.</p>
+            </div>
           </article>
 
           <article class="scenario">
-            <span class="scenario-num">02</span>
-            <h3>Разобрать планы и заметки</h3>
+            <img class="scenario-img" src="assets/article/card-notes.jpg" width="900" height="1205" loading="lazy" alt="Робот-помощник собирает разбросанные стикеры и заметки в один аккуратный план на доске, лишние уходят в корзину">
+            <div class="scenario-body">
+              <span class="scenario-num">02</span>
+              <h3>Разобрать планы и заметки</h3>
             <p>Заметки в телефоне, стикеры, блокноты, файлы «идеи». Агент собирает всё в одно место, убирает дубли, выделяет важное и превращает в план: что делать на этой неделе, что подождать, что уже потеряло смысл.</p>
             <p>Напоминает о сроках. То, что вы «оставили на потом» навсегда, можно удалить — с вашего подтверждения.</p>
+            </div>
           </article>
 
           <article class="scenario">
-            <span class="scenario-num">03</span>
-            <h3>Почистить облачные диски</h3>
+            <img class="scenario-img" src="assets/article/card-cloud.jpg" width="900" height="1205" loading="lazy" alt="Робот-помощник метлой убирает лишние фото и файлы с облачного диска, девушка держит планшет с порядком в папках">
+            <div class="scenario-body">
+              <span class="scenario-num">03</span>
+              <h3>Почистить облачные диски</h3>
             <p>Google Drive, Яндекс.Диск, Dropbox и другие. Агент находит дубликаты, старые версии, незавершённые проекты, файлы с невнятными названиями. Предлагает структуру папок, переносит, переименовывает, помогает завершить начатое.</p>
             <p>Доступ — только к нужным папкам, не ко всему аккаунту.</p>
+            </div>
           </article>
 
           <article class="scenario">
-            <span class="scenario-num">04</span>
-            <h3>Свести личные финансы</h3>
+            <img class="scenario-img" src="assets/article/card-finance.jpg" width="900" height="1205" loading="lazy" alt="Чеки и выписки попадают в воронку и превращаются в понятные графики, робот-помощник в лупу проверяет подписку">
+            <div class="scenario-body">
+              <span class="scenario-num">04</span>
+              <h3>Свести личные финансы</h3>
             <p>Доходы, расходы, категории, подписки. Агент собирает данные из выписок и экспортов, раскладывает по категориям, показывает, куда уходят деньги, находит забытые подписки и готовит сводку.</p>
             <p>Это не заменяет бухгалтера или финансового консультанта и не требует пароля от банка: работаем с выгрузками и ограниченным доступом.</p>
+            </div>
           </article>
         </div>
 
